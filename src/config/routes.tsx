@@ -15,7 +15,6 @@ import SettingsPrivacy from 'src/pages/Settings/Privacy'
 import SettingsImport from 'src/pages/Settings/ImportSettings'
 import SettingsLanguage from 'src/pages/Settings/Language'
 import Search from 'src/pages/Search'
-import News from 'src/pages/News'
 import NotFound from 'src/pages/NotFound'
 import Thread from 'src/pages/Comments/Thread'
 import CommentsPage from 'src/pages/Comments'
@@ -301,13 +300,13 @@ export const routes: Route[] = [
     alias: 'user',
   },
   {
-    path: '/news/p/:page',
-    component: <News />,
-    title: 'Новости',
+    // Habr removed news, keep old links working
+    path: ['/news', '/news/p/:page'],
+    component: <Redirect to={`${getCachedMode().to}p/1`} />,
     shouldShowAppBar: true,
-    shouldAppBarChangeColors: false,
-    appBarColor: (theme) => theme.palette.background.paper,
-    alias: 'news',
+    shouldAppBarChangeColors: true,
+    appBarColor: (theme) => theme.palette.background.default,
+    alias: 'feed',
   },
   {
     path: [

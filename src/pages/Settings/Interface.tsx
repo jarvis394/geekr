@@ -98,7 +98,7 @@ const Interface = () => {
   const location = useLocation<{ highlightSection: 'comments' | 'feed' }>()
 
   useEffect(() => {
-    if (location.state.highlightSection) {
+    if (location.state?.highlightSection) {
       // TODO: fix types
       //@ts-expect-error temporary fix
       sectionRefs[location.state.highlightSection].current.className = [
@@ -153,20 +153,6 @@ const Interface = () => {
                 'interfaceFeed',
                 'hideMegaposts',
                 !userSettings.interfaceFeed.hideMegaposts
-              )
-            }
-          />
-          <SwitchButton
-            primary={'Скрыть новости'}
-            secondary={
-              'На главной странице не будет отображаться блок с новостями'
-            }
-            checked={userSettings.interfaceFeed.hideNewsBlock}
-            onChange={() =>
-              setInterfaceSettings(
-                'interfaceFeed',
-                'hideNewsBlock',
-                !userSettings.interfaceFeed.hideNewsBlock
               )
             }
           />

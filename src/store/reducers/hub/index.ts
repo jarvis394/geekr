@@ -16,7 +16,6 @@ interface FetchBaseInterface<T> {
 
 interface State {
   profile: FetchBaseInterface<HubExtended>
-  news: FetchBaseInterface<Posts>
   posts: FetchBaseInterface<Posts>
   authors: FetchBaseInterface<HubAuthors>
   companies: FetchBaseInterface<HubCompanies>
@@ -30,7 +29,6 @@ const defaultFetchData = {
 
 const initialState: State = {
   profile: defaultFetchData,
-  news: defaultFetchData,
   posts: defaultFetchData,
   authors: defaultFetchData,
   companies: defaultFetchData,

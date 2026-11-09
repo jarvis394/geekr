@@ -43,7 +43,6 @@ export default interface UserSettings {
   interfaceFeed: {
     isCompact: boolean
     hideMegaposts: boolean
-    hideNewsBlock: boolean
     disablePostImage: boolean
     openPostsInNewTab: boolean
   }

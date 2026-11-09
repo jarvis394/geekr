@@ -16,7 +16,6 @@ import Pagination from 'src/components/blocks/Pagination'
 import PostItem from 'src/components/blocks/PostItem'
 import PostSkeleton from 'src/components/skeletons/PostItem'
 import { FetchingState } from 'src/interfaces'
-import NewsBlock from 'src/pages/Home/NewsBlock'
 import { useHistory, useParams } from 'react-router'
 import { HubParams } from '..'
 import { getHubPosts } from 'src/store/actions/hub'
@@ -262,13 +261,7 @@ const Posts: React.FC<{ mode: Mode }> = ({ mode }) => {
     <List className={classes.root}>
       {fetchState === FetchingState.Fetching &&
         [...new Array(4)].map((_, i) => <PostSkeleton key={i} />)}
-      {fetchState === FetchingState.Fetched && data && (
-        <>
-          {postsComponents?.[0]}
-          {currentPage === 1 && <NewsBlock hubAlias={alias} />}
-          {postsComponents?.slice(1)}
-        </>
-      )}
+      {fetchState === FetchingState.Fetched && data && postsComponents}
       {fetchError && <ErrorComponent message="Не удалось получить статьи" />}
       <PaginationComponent />
     </List>

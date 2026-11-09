@@ -8,7 +8,6 @@ import {
 } from '@material-ui/core'
 import { blue } from '@material-ui/core/colors'
 import {
-  Icon28Newsfeed,
   Icon28SettingsOutline,
   Icon20HomeOutline,
   Icon28ServicesOutline,
@@ -234,13 +233,6 @@ export const makeNavigationTabs = (
       tab: 'home',
     },
     {
-      label: 'Новости',
-      icon: <Icon28Newsfeed width={w} height={h} />,
-      to: () => '/news/p/1',
-      tab: 'news',
-      match: 'news',
-    },
-    {
       label: 'Сервисы',
       icon: <Icon28ServicesOutline width={w} height={h} />,
       to: () => '/services',
@@ -301,7 +293,6 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   interfaceFeed: {
     isCompact: false,
     hideMegaposts: false,
-    hideNewsBlock: false,
     disablePostImage: false,
     openPostsInNewTab: false,
   },
