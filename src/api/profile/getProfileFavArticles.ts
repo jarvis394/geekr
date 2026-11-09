@@ -1,13 +1,14 @@
 import makeRequest from 'src/api/makeRequest'
-import { APIResponse, Posts } from 'src/interfaces'
+import { Posts } from 'src/interfaces'
 
 export default async (login: string, page: number) =>
-  await makeRequest<APIResponse<Posts>>({
+  await makeRequest<Posts>({
     path: 'articles',
     params: {
+      queryType: 'bookmarks',
       user: login,
       user_bookmarks: 'true',
       page: page.toString(),
     },
-    version: 1,
+    version: 2,
   })

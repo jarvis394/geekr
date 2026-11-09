@@ -4,3 +4,5 @@ README.md
 .husky
 LICENSE
 CODE_OF_CONDUCT.md
+node_modules
+dist

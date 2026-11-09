@@ -1,7 +1,8 @@
 type FlowAlias =
   | 'feed'
   | 'all'
-  | 'develop'
+  | 'backend'
+  | 'frontend'
   | 'design'
   | 'admin'
   | 'management'

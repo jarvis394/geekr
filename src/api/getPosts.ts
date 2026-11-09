@@ -39,6 +39,29 @@ interface Params {
   authData?: AuthorizedRequestParams
 }
 
+const getQueryParams = (
+  mode: Mode,
+  flow: FlowAlias,
+  hubAlias?: string
+): Record<string, string> => {
+  if (flow === 'feed') return { queryType: 'feed' }
+
+  // Hubs and flows use `sort=all` with either `score` or `period` filter
+  if (hubAlias || flow !== 'all') {
+    const filters: Record<string, string> = { ...modeParams[mode] }
+    delete filters.sort
+    return {
+      ...filters,
+      ...(hubAlias
+        ? { queryType: 'hubs', hub: hubAlias }
+        : { queryType: 'flows_new', flow }),
+      sort: 'all',
+    }
+  }
+
+  return { queryType: 'articles', ...modeParams[mode] }
+}
+
 export default async ({
   mode,
   page,
@@ -50,12 +73,8 @@ export default async ({
     path: 'articles',
     version: 2,
     params: {
-      ...modeParams[mode],
-      sort: flow === 'all' ? modeParams[mode].sort : 'all',
+      ...getQueryParams(mode, flow, hubAlias),
       page: page.toString(),
-      hub: hubAlias || '',
-      flow: flow === 'all' || flow === 'feed' ? '' : flow,
-      custom: flow === 'feed' ? 'true' : '',
     },
     authData,
   })

@@ -5,6 +5,7 @@ export default async (login: string, page: number) =>
   await makeRequest<Posts>({
     path: 'articles',
     params: {
+      queryType: 'users',
       user: login,
       page: page.toString(),
     },

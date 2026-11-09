@@ -58,8 +58,12 @@ export const FLOWS: FlowObject[] = [
     alias: 'all',
   },
   {
-    title: 'Разработка',
-    alias: 'develop',
+    title: 'Бэкенд',
+    alias: 'backend',
+  },
+  {
+    title: 'Фронтенд',
+    alias: 'frontend',
   },
   {
     title: 'Администрирование',

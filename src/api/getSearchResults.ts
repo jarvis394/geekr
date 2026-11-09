@@ -17,6 +17,7 @@ export default async ({
     path: 'articles',
     version: 2,
     params: {
+      queryType: 'search',
       query,
       page: page.toString(),
       order,

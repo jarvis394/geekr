@@ -9,11 +9,11 @@ export const modeParams = {
   top25: { sort: 'all', score: '25' },
   top50: { sort: 'all', score: '50' },
   top100: { sort: 'all', score: '100' },
-  daily: { period: 'daily', sort: 'date' },
-  weekly: { period: 'weekly', sort: 'date' },
-  monthly: { period: 'monthly', sort: 'date' },
-  yearly: { period: 'yearly', sort: 'date' },
-  alltime: { period: 'alltime', sort: 'date' },
+  daily: { period: 'daily', sort: 'all' },
+  weekly: { period: 'weekly', sort: 'all' },
+  monthly: { period: 'monthly', sort: 'all' },
+  yearly: { period: 'yearly', sort: 'all' },
+  alltime: { period: 'alltime', sort: 'all' },
 }
 
 interface Params {
@@ -28,6 +28,7 @@ export default async ({ mode, page, alias, authData }: Params) =>
     path: 'articles',
     version: 2,
     params: {
+      queryType: 'hubs',
       ...modeParams[mode],
       page: page.toString(),
       hub: alias,
