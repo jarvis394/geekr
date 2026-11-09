@@ -54,6 +54,16 @@ function registerValidSW(swUrl: string, config?: Config): void {
   navigator.serviceWorker
     .register(swUrl)
     .then((registration) => {
+      // Update could have been found before `onupdatefound` was attached
+      if (
+        registration.waiting &&
+        navigator.serviceWorker.controller &&
+        config &&
+        config.onUpdate
+      ) {
+        config.onUpdate(registration)
+      }
+
       registration.onupdatefound = (): void => {
         const installingWorker = registration.installing
         if (installingWorker == null) {

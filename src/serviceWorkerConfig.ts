@@ -1,32 +1,15 @@
-import { NEEDS_UPDATE_KEY } from './config/constants'
 import { Config } from './serviceWorker'
 
 const config: Config = {
   onUpdate: (registration: ServiceWorkerRegistration) => {
     console.log(
-      '%c[info] %cUnregister current service worker',
+      '%c[info] %cActivating new service worker',
       'color: #2979ff;',
       'color: #e9e9e9;'
     )
-    registration
-      .unregister()
-      .then(() => {
-        window.postMessage('showUpdateNotification', import.meta.env.BASE_URL)
-        localStorage.setItem(NEEDS_UPDATE_KEY, 'true')
-        console.log(
-          '%c[info] %cSent showUpdateNotification message from SW',
-          'color: #2979ff;',
-          'color: #e9e9e9;'
-        )
-      })
-      .catch((e) =>
-        console.log(
-          '%c[error] %cUnable to unregister service worker:',
-          'color: #ff5252;',
-          'color: #e9e9e9;',
-          e
-        )
-      )
+    // Activate the waiting SW so the next page load gets fresh assets
+    registration.waiting?.postMessage({ type: 'SKIP_WAITING' })
+    window.postMessage('showUpdateNotification', window.location.origin)
   },
   onSuccess: () => {
     window.postMessage('showUpdateSuccessNotification', window.location.origin)

@@ -13,6 +13,10 @@ export default defineConfig(() => {
         injectRegister: false,
         manifest: false,
         workbox: {
+          // New SW must take over immediately, otherwise users stay on
+          // the stale precached bundle until every tab is closed
+          skipWaiting: true,
+          clientsClaim: true,
           maximumFileSizeToCacheInBytes: 1024 * 1024 * 3,
         },
       }),
