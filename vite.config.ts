@@ -18,6 +18,36 @@ export default defineConfig(() => {
           skipWaiting: true,
           clientsClaim: true,
           maximumFileSizeToCacheInBytes: 1024 * 1024 * 3,
+          runtimeCaching: [
+            {
+              urlPattern: /\/fonts\/.*/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'geekr-fonts',
+                expiration: {
+                  maxEntries: 50,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /\/images\/.*/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'geekr-images',
+                expiration: {
+                  maxEntries: 100,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+          ],
         },
       }),
     ],
